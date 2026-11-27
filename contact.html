@@ -1,0 +1,290 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>Contact | Hari Krish</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:wght@400;500;600&family=Montserrat:wght@300;400;500&display=swap" rel="stylesheet">
+
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            background: #f4f1eb;
+            color: #292921;
+            font-family: 'Montserrat', sans-serif;
+        }
+
+        /* NAVIGATION */
+
+        nav {
+            width: 100%;
+            padding: 28px 8%;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            background: #f4f1eb;
+        }
+
+        .logo {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 25px;
+            letter-spacing: 3px;
+            color: #292921;
+            text-decoration: none;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 38px;
+        }
+
+        .nav-links a {
+            text-decoration: none;
+            color: #292921;
+            font-size: 12px;
+            letter-spacing: 2px;
+            transition: 0.3s;
+        }
+
+        .nav-links a:hover,
+        .nav-links a.active {
+            color: #99917d;
+        }
+
+        /* CONTACT HERO */
+
+        .contact-hero {
+            min-height: 48vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            text-align: center;
+            padding: 60px 20px;
+        }
+
+        .small-title {
+            font-size: 11px;
+            letter-spacing: 6px;
+            color: #858476;
+            margin-bottom: 20px;
+        }
+
+        .contact-hero h1 {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: clamp(55px, 8vw, 100px);
+            font-weight: 400;
+            letter-spacing: 5px;
+        }
+
+        .contact-hero h1 em {
+            color: #99917d;
+        }
+
+        .contact-hero p {
+            margin-top: 20px;
+            font-size: 13px;
+            letter-spacing: 1px;
+            color: #77766d;
+            line-height: 1.8;
+        }
+
+        /* CONTACT INFORMATION */
+
+        .contact-container {
+            max-width: 750px;
+            margin: 0 auto;
+            padding: 30px 35px 120px;
+        }
+
+        .contact-info {
+            display: flex;
+            flex-direction: column;
+            gap: 10px;
+        }
+
+        .info-item {
+            padding: 28px 10px;
+            border-bottom: 1px solid #d5d1c7;
+            transition: 0.3s;
+        }
+
+        .info-item:hover {
+            padding-left: 20px;
+        }
+
+        .info-item span {
+            display: block;
+            font-size: 11px;
+            letter-spacing: 4px;
+            color: #858476;
+            margin-bottom: 14px;
+        }
+
+        .info-item a,
+        .info-item p {
+            font-family: 'Cormorant Garamond', serif;
+            font-size: 26px;
+            color: #292921;
+            text-decoration: none;
+        }
+
+        .info-item a:hover {
+            color: #99917d;
+        }
+
+        /* FOOTER */
+
+        footer {
+            padding: 30px 8%;
+            border-top: 1px solid #d5d1c7;
+            display: flex;
+            justify-content: space-between;
+            font-size: 11px;
+            letter-spacing: 1px;
+            color: #77766d;
+        }
+
+        /* RESPONSIVE */
+
+        @media(max-width: 768px) {
+
+            nav {
+                flex-direction: column;
+                gap: 20px;
+            }
+
+            .nav-links {
+                gap: 17px;
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+
+            .nav-links a {
+                font-size: 10px;
+            }
+
+            .contact-hero {
+                min-height: 40vh;
+            }
+
+            .contact-container {
+                padding: 20px 8% 80px;
+            }
+
+            .info-item a,
+            .info-item p {
+                font-size: 21px;
+            }
+
+            footer {
+                flex-direction: column;
+                gap: 12px;
+                text-align: center;
+            }
+        }
+
+    </style>
+</head>
+
+<body>
+
+    <!-- NAVIGATION -->
+
+    <nav>
+
+        <a href="index.html" class="logo">
+            HARI KRISH
+        </a>
+
+        <div class="nav-links">
+            <a href="index.html">HOME</a>
+            <a href="about.html">ABOUT</a>
+            <a href="portfolio.html">PORTFOLIO</a>
+            <a href="contact.html" class="active">CONTACT</a>
+        </div>
+
+    </nav>
+
+
+    <!-- CONTACT HEADING -->
+
+    <section class="contact-hero">
+
+        <div class="small-title">
+            LET'S CREATE SOMETHING BEAUTIFUL
+        </div>
+
+        <h1>Get In <em>Touch</em></h1>
+
+        <p>
+            Every beautiful space begins with an idea.
+            <br>
+            Let's bring your vision to life.
+        </p>
+
+    </section>
+
+
+    <!-- CONTACT DETAILS -->
+
+    <section class="contact-container">
+
+        <div class="contact-info">
+
+            <div class="info-item">
+                <span>EMAIL ADDRESS</span>
+
+                <a href="mailto:harikrish7584@gmail.com">
+                    harikrish7584@gmail.com
+                </a>
+            </div>
+
+
+            <div class="info-item">
+                <span>PHONE NUMBER</span>
+
+                <a href="tel:+919876543210">
+                    +91 8778298314
+                </a>
+            </div>
+
+
+            <div class="info-item">
+                <span>LOCATION</span>
+
+                <p>Chennai, Tamil Nadu, India</p>
+            </div>
+
+
+           
+
+        </div>
+
+    </section>
+
+
+    <!-- FOOTER -->
+
+    <footer>
+
+        <p>© 2026 HARI HARA KRISHNAN</p>
+
+        <p>INTERIOR DESIGNER</p>
+
+    </footer>
+
+</body>
+</html>

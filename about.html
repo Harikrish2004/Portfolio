@@ -1,0 +1,823 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>About Me | V. Hari Hara Krishnan</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Montserrat:wght@400;500;600;700;800&family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+<style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+:root {
+    --ink: #353535;
+    --muted: #777;
+    --accent: #a98250;
+    --line: #aaa;
+}
+
+body {
+    position: relative;
+    isolation: isolate;
+    background: #f5f4f0;
+    color: var(--ink);
+    font-family: 'Poppins', sans-serif;
+    overflow-x: hidden;
+    min-height: 100vh;
+}
+
+/* =================================
+   PREMIUM BLUEPRINT BACKGROUND
+================================= */
+
+body::before {
+    content: "";
+    position: fixed;
+    inset: -5%;
+    z-index: 0;
+    pointer-events: none;
+    opacity: .8;
+
+    background-image:
+        linear-gradient(rgba(145,130,108,.13) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(145,130,108,.13) 1px, transparent 1px),
+        linear-gradient(rgba(145,130,108,.045) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(145,130,108,.045) 1px, transparent 1px);
+
+    background-size:
+        85px 85px,
+        85px 85px,
+        17px 17px,
+        17px 17px;
+
+    animation: blueprintGrid 30s linear infinite;
+}
+
+/* Architectural curved drawing lines */
+
+.blueprint-art {
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+    overflow: hidden;
+    opacity: .8;
+}
+
+.blueprint-art svg {
+    width: 100%;
+    height: 100%;
+    position: absolute;
+    inset: 0;
+}
+
+.arch-line {
+    fill: none;
+    stroke: rgba(169,130,80,.32);
+    stroke-width: 1;
+    stroke-dasharray: 8 12;
+    animation: lineDrawing 28s linear infinite;
+}
+
+.arch-line:nth-child(2) {
+    stroke: rgba(128,145,135,.27);
+    stroke-dasharray: 3 9;
+    animation-duration: 38s;
+}
+
+.arch-line:nth-child(3) {
+    stroke: rgba(169,130,80,.20);
+    stroke-dasharray: 2 7;
+    animation-duration: 45s;
+}
+
+.arch-line:nth-child(4) {
+    stroke: rgba(128,145,135,.22);
+    stroke-dasharray: 12 14;
+    animation-duration: 34s;
+}
+
+/* Gold moving light */
+
+.blueprint-light {
+    position: fixed;
+    inset: 0;
+    z-index: 0;
+    pointer-events: none;
+
+    background:
+        linear-gradient(
+            115deg,
+            transparent 35%,
+            rgba(190,160,110,.12) 48%,
+            transparent 61%
+        );
+
+    background-size: 250% 100%;
+    animation: goldSweep 16s ease-in-out infinite;
+}
+
+/* Background animations */
+
+@keyframes blueprintGrid {
+    from {
+        background-position: 0 0, 0 0, 0 0, 0 0;
+    }
+    to {
+        background-position: 85px 85px, 85px 85px, 17px 17px, 17px 17px;
+    }
+}
+
+@keyframes lineDrawing {
+    from {
+        stroke-dashoffset: 0;
+        transform: translateX(0);
+    }
+    to {
+        stroke-dashoffset: -180;
+        transform: translateX(-35px);
+    }
+}
+
+@keyframes goldSweep {
+    0% {
+        background-position: 100% 0;
+        opacity: .25;
+    }
+    50% {
+        background-position: 0 0;
+        opacity: .85;
+    }
+    100% {
+        background-position: 100% 0;
+        opacity: .25;
+    }
+}
+
+/* =================================
+   MAIN PAGE
+================================= */
+
+.page {
+    width: min(1450px,100%);
+    margin: auto;
+    padding: 48px 5% 28px;
+    position: relative;
+    z-index: 2;
+}
+
+.back {
+    position: absolute;
+    right: 5%;
+    top: 16px;
+    text-decoration: none;
+    color: #666;
+    font-size: 11px;
+    letter-spacing: 1px;
+    transition: .3s;
+}
+
+.back:hover {
+    color: var(--accent);
+    transform: translateX(-4px);
+}
+
+/* THREE COLUMN LAYOUT */
+
+.layout {
+    display: grid;
+    grid-template-columns: 1.02fr 1.32fr .92fr;
+    gap: 48px;
+}
+
+/* LEFT COLUMN */
+
+h1,h2,h3 {
+    font-family: 'Montserrat',sans-serif;
+}
+
+.main-title {
+    font-size: 36px;
+    line-height: 1.1;
+    font-weight: 800;
+    letter-spacing: 1px;
+    margin-bottom: 12px;
+}
+
+.photo {
+    width: 100%;
+    height: 290px;
+    object-fit: cover;
+    display: block;
+    filter: grayscale(100%);
+    transition: .6s;
+}
+
+.photo:hover {
+    filter: grayscale(0);
+    transform: scale(1.015);
+}
+
+.name {
+    font-family: 'Montserrat',sans-serif;
+    font-size: 19px;
+    font-weight: 700;
+    letter-spacing: 1.7px;
+    margin-top: 19px;
+}
+
+.role {
+    font-size: 13px;
+    color: #777;
+    letter-spacing: .5px;
+    margin-top: 3px;
+}
+
+.about-text {
+    font-size: 11.5px;
+    line-height: 1.75;
+    text-align: justify;
+    color: #555;
+    margin-top: 25px;
+}
+
+/* SECTION HEADINGS */
+
+.section {
+    margin-bottom: 43px;
+}
+
+.heading {
+    font-size: 14px;
+    font-weight: 700;
+    letter-spacing: 1px;
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 22px;
+}
+
+.heading::after {
+    content: "";
+    height: 1px;
+    background: #777;
+    flex: 1;
+}
+
+/* CENTRE COLUMN */
+
+.middle,
+.right {
+    padding-top: 43px;
+}
+
+/* EDUCATION */
+
+.edu {
+    margin: 0 0 23px;
+    padding-left: 13px;
+    border-left: 2px solid rgba(169,130,80,.45);
+}
+
+.item-title {
+    font-size: 12px;
+    font-weight: 600;
+    line-height: 1.5;
+}
+
+.sub {
+    font-size: 10px;
+    color: #888;
+    margin-top: 3px;
+}
+
+/* TECHNICAL KNOWLEDGE */
+
+.technical-skills {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+.technical-skills span {
+    font-size: 11px;
+    letter-spacing: .3px;
+    padding: 9px 13px;
+    border: 1px solid rgba(80,80,80,.28);
+    background: rgba(255,255,255,.48);
+    color: #484848;
+    transition: .35s ease;
+    cursor: default;
+}
+
+.technical-skills span:hover {
+    background: #fff;
+    color: #a98250;
+    border-color: #a98250;
+    transform: translateY(-4px);
+    box-shadow: 0 8px 20px rgba(70,55,35,.12);
+}
+
+/* FIELD SKILLS */
+
+.field {
+    font-size: 11px;
+    line-height: 1.85;
+    color: #555;
+    text-align: justify;
+}
+
+/* RIGHT COLUMN */
+
+.experience {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 18px;
+}
+
+.exp-item {
+    padding-left: 12px;
+    border-left: 2px solid rgba(169,130,80,.45);
+}
+
+.exp-title {
+    font-size: 11px;
+    font-weight: 700;
+    line-height: 1.5;
+}
+
+.exp-sub {
+    font-size: 10px;
+    color: #888;
+    margin: 3px 0 5px;
+}
+
+.desc {
+    font-size: 10px;
+    line-height: 1.65;
+    color: #666;
+}
+
+/* LANGUAGES */
+
+.languages {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px 17px;
+    font-size: 11px;
+}
+
+/* CONTACT */
+
+.contact {
+    display: flex;
+    align-items: center;
+    gap: 13px;
+    margin-bottom: 20px;
+    font-size: 10.5px;
+    color: #555;
+    overflow-wrap: anywhere;
+}
+
+.contact-icon {
+    font-size: 18px;
+    color: #111;
+    width: 25px;
+    text-align: center;
+}
+
+.contact a {
+    color: inherit;
+    text-decoration: none;
+}
+
+.contact a:hover {
+    color: var(--accent);
+}
+
+/* PERSONAL SKILLS */
+
+.tags {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+
+.tags span {
+    font-size: 10px;
+    padding: 7px 10px;
+    border: 1px solid #bdb8af;
+    background: rgba(255,255,255,.48);
+    transition: .3s;
+}
+
+.tags span:hover {
+    background: #fff;
+    border-color: var(--accent);
+    transform: translateY(-3px);
+    box-shadow: 0 6px 16px #00000010;
+}
+
+/* FOOTER */
+
+.footer {
+    display: flex;
+    justify-content: space-between;
+    border-top: 1px solid #ccc;
+    padding-top: 16px;
+    margin-top: 40px;
+    color: #777;
+    font-size: 9px;
+}
+
+/* ENTRANCE ANIMATIONS */
+
+.reveal {
+    opacity: 0;
+    transform: translateY(24px);
+    animation: reveal .85s ease forwards;
+}
+
+.left {
+    animation-delay: .05s;
+}
+
+.middle {
+    animation-delay: .2s;
+}
+
+.right {
+    animation-delay: .35s;
+}
+
+@keyframes reveal {
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* RESPONSIVE */
+
+@media(max-width:1000px) {
+    .layout {
+        grid-template-columns: 1fr 1fr;
+        gap: 36px;
+    }
+
+    .right {
+        grid-column: 1/-1;
+        padding-top: 0;
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+        gap: 25px;
+    }
+
+    .right .section {
+        margin-bottom: 15px;
+    }
+}
+
+@media(max-width:650px) {
+    .page {
+        padding: 55px 22px 25px;
+    }
+
+    .layout {
+        grid-template-columns: 1fr;
+        gap: 34px;
+    }
+
+    .middle,
+    .right {
+        padding-top: 0;
+    }
+
+    .right {
+        grid-column: auto;
+        display: block;
+    }
+
+    .main-title {
+        font-size: 31px;
+    }
+
+    .photo {
+        height: 300px;
+    }
+
+    .section {
+        margin-bottom: 32px;
+    }
+
+    .footer {
+        margin-top: 25px;
+    }
+}
+
+/* ACCESSIBILITY */
+
+@media(prefers-reduced-motion:reduce) {
+    body::before,
+    body::after,
+    .blueprint-art *,
+    .blueprint-light {
+        animation: none !important;
+    }
+
+    .reveal {
+        animation: none !important;
+        opacity: 1;
+        transform: none;
+    }
+
+    * {
+        transition: none !important;
+    }
+}
+
+</style>
+</head>
+
+<body>
+
+<!-- ARCHITECTURAL BACKGROUND LAYERS -->
+
+<div class="blueprint-art" aria-hidden="true">
+    <svg viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice">
+        <path class="arch-line"
+            d="M-100 650 C180 300 340 850 620 500 S1050 120 1540 400" />
+
+        <path class="arch-line"
+            d="M-100 740 C180 390 420 900 700 570 S1120 180 1540 480" />
+
+        <path class="arch-line"
+            d="M100 100 C350 250 420 30 650 180 S1000 380 1320 120" />
+
+        <path class="arch-line"
+            d="M-100 300 C200 500 360 150 650 350 S1100 700 1540 250" />
+    </svg>
+</div>
+
+<div class="blueprint-light" aria-hidden="true"></div>
+
+<main class="page">
+
+<a class="back" href="index.html">
+    ← BACK TO PORTFOLIO
+</a>
+
+<div class="layout">
+
+<!-- LEFT COLUMN -->
+
+<section class="left reveal">
+
+<h1 class="main-title">ABOUT ME</h1>
+
+<img
+    class="photo"
+    src="images/Hari.png"
+    alt="V. Hari Hara Krishnan"
+>
+
+<h2 class="name">V. HARI HARA KRISHNAN</h2>
+
+<p class="role">
+Interior Designer | Draftsman Civil
+</p>
+
+<p class="about-text">
+Hello! My name is Hari Hara Krishnan. I am an experienced
+interior designer, specializing in residential and commercial
+spaces. I create unique and functional interiors by combining
+creativity, practical knowledge and design concepts.
+
+My experience includes client coordination, interior design
+development, steel structure detailing and on-site supervision.
+I aim to transform spaces into beautiful, comfortable and
+functional environments.
+</p>
+
+<div class="section" style="margin-top:30px">
+
+<h3 class="heading">PERSONAL SKILLS</h3>
+
+<div class="tags">
+    <span>Responsibility</span>
+    <span>Creativity</span>
+    <span>Punctuality</span>
+    <span>Sociability</span>
+    <span>3D Knowledge</span>
+</div>
+
+</div>
+
+</section>
+
+
+<!-- CENTRE COLUMN -->
+
+<section class="middle reveal">
+
+<div class="section">
+
+<h3 class="heading">EDUCATION</h3>
+
+<div class="edu">
+    <div class="item-title">
+        GOVERNMENT ITI, NAMAKKAL
+    </div>
+    <div class="sub">
+        Draftsman Civil
+    </div>
+</div>
+
+<div class="edu">
+    <div class="item-title">
+        GOVERNMENT HIGHER SECONDARY SCHOOL
+    </div>
+    <div class="sub">
+        Balasamuthiram · SSLC
+    </div>
+</div>
+
+</div>
+
+
+<div class="section">
+
+<h3 class="heading">TECHNICAL KNOWLEDGE</h3>
+
+<div class="technical-skills">
+
+    <span>AutoCAD</span>
+    <span>ZWCAD</span>
+    <span>DraftSight</span>
+    <span>SketchUp</span>
+    <span>KD Max</span>
+    <span>Prolance</span>
+    <span>Infurnia</span>
+    <span>Coohom</span>
+    <span>Blender</span>
+    <span>Enscape</span>
+    <span>D5Render</span>
+    <span>Cabinet Vision</span>
+    <span>Optimization</span>
+    <span>AI House</span>
+    <span>E link</span>
+
+</div>
+
+</div>
+
+
+<div class="section">
+
+<h3 class="heading">FIELD SKILLS</h3>
+
+<p class="field">
+Hands-on experience in various surveying methods including
+Auto Level, Theodolite, Total Station and Tape Survey.
+Additionally, proficient in site supervision and managing
+on-site labour teams.
+</p>
+
+</div>
+
+</section>
+
+
+<!-- RIGHT COLUMN -->
+
+<section class="right reveal">
+
+<div class="section">
+
+<h3 class="heading">EXPERIENCE</h3>
+
+<div class="experience">
+
+<div class="exp-item">
+
+<div class="exp-title">
+BLAU EXPERIENCE CENTRE
+</div>
+
+<div class="exp-sub">
+Interior Designer · Chennai · 2024–2026
+</div>
+
+<p class="desc">
+Worked as an interior design specialist, guiding clients
+and contributing to the development of creative and
+functional design concepts.
+</p>
+
+</div>
+
+
+<div class="exp-item">
+
+<div class="exp-title">
+LEFREDDO
+</div>
+
+<div class="exp-sub">
+Interior Designer · 2023–2024
+</div>
+
+<p class="desc">
+Worked as an interior design specialist, advising new
+clients and assisting in the development of projects.
+</p>
+
+</div>
+
+
+<div class="exp-item">
+
+<div class="exp-title">
+ADEPT ENGINEERING SOLUTIONS PVT. LTD.
+</div>
+
+<div class="exp-sub">
+Steel Structure Detailer · 2023
+</div>
+
+<p class="desc">
+Worked for three months as a Steel Structure Detailer,
+engaged in commercial premises projects.
+</p>
+
+</div>
+
+</div>
+
+</div>
+
+
+<div class="section">
+
+<h3 class="heading">LANGUAGES</h3>
+
+<div class="languages">
+    <span>English</span>
+    <span>Tamil</span>
+    <span>Telugu</span>
+    <span>Hindi</span>
+</div>
+
+</div>
+
+
+<div class="section">
+
+<h3 class="heading">CONTACT</h3>
+
+<div class="contact">
+    <span class="contact-icon">✉</span>
+    <a href="mailto:harikrish7584@gmail.com">
+        harikrish7584@gmail.com
+    </a>
+</div>
+
+<div class="contact">
+    <span class="contact-icon">☎</span>
+    <a href="tel:+918778298314">
+        +91 87782 98314
+    </a>
+</div>
+
+<div class="contact">
+    <span class="contact-icon">⌖</span>
+    <span>Chennai,Karur</span>
+</div>
+
+</div>
+
+</section>
+
+</div>
+
+
+<!-- FOOTER -->
+
+<div class="footer">
+
+<span>INTERIOR DESIGN PORTFOLIO</span>
+
+<span>ABOUT ME · 01</span>
+
+</div>
+
+</main>
+
+</body>
+</html>
