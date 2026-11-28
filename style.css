@@ -3292,3 +3292,78 @@ body {
     box-shadow: none;
 }
 /* Paintbrush cursor for the entire website */
+/* Mobile Navigation */
+@media (max-width: 768px) {
+
+    .navbar {
+        position: relative;
+        z-index: 1000;
+    }
+
+    .menu-toggle {
+        display: block;
+        background: none;
+        border: none;
+        color: #222;
+        font-size: 26px;
+        cursor: pointer;
+        padding: 5px;
+    }
+
+    .nav-links {
+        display: none;
+
+        position: absolute;
+        top: 100%;
+        left: 0;
+        width: 100%;
+
+        flex-direction: column;
+        align-items: center;
+        gap: 0;
+
+        background: #ffffff;
+        padding: 15px 0;
+
+        box-shadow: 0 8px 15px rgba(0, 0, 0, 0.08);
+        z-index: 1000;
+    }
+
+    /* Show menu when hamburger is clicked */
+    .nav-links.active {
+        display: flex;
+    }
+
+    .nav-links a {
+        display: block;
+        width: 100%;
+        text-align: center;
+        padding: 15px 0;
+
+        color: #333;
+        text-decoration: none;
+        font-size: 13px;
+        letter-spacing: 2px;
+    }
+
+    .nav-links a:hover,
+    .nav-links a.active {
+        color: #a17b4e;
+    }
+
+    .nav-links a::after {
+        display: none;
+    }
+
+    .contact {
+        font-size: 10px;
+        padding: 8px 10px;
+    }
+}
+
+/* Hide hamburger on desktop */
+@media (min-width: 769px) {
+    .menu-toggle {
+        display: none;
+    }
+}
